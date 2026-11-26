@@ -1,44 +1,49 @@
-using UnityEngine;
 
+using UnityEngine;
 
 namespace Assignment.StudentSolution.LCT05
 {
     public class Animal
     {
-        // 0. make MakeSound method to virtual method
-        public void MakeSound()
+        // virtual อนุญาตให้ Class ลูกเขียนทับ Method นี้ได้
+        public virtual void MakeSound()
         {
             Debug.Log("Generic animal sound");
         }
     }
 
-    public class Dog
+    public class Dog : Animal
     {
-        // student code here ...
-        // 1. declare overridden MakeSound() method
-
-        // student code ends ...
+        // override คือการเขียนทับ Method จาก Class แม่
+        public override void MakeSound()
+        {
+            Debug.Log("Woof!");
+        }
     }
 
-    public class Cat
+    public class Cat : Animal
     {
-        // student code here ...
-        // 2. declare overridden MakeSound() method
-
-        // student code ends ...    
+        public override void MakeSound()
+        {
+            Debug.Log("Meow!");
+        }
     }
-
-
 
     public class LCT05VirtualOverride
     {
         public void Start()
         {
-            // 3. create instance of Dog and call MakeSound()
+            // สร้าง Object Dog และเรียก MakeSound()
+            Dog dog = new Dog();
+            dog.MakeSound();
 
-            // 4. create instance of Cat and call MakeSound()
+            // สร้าง Object Cat และเรียก MakeSound()
+            Cat cat = new Cat();
+            cat.MakeSound();
 
-            // 5. create instance of Animal and call MakeSound()
+            // สร้าง Object Animal และเรียก MakeSound()
+            Animal animal = new Animal();
+            animal.MakeSound();
         }
     }
 }
